@@ -6,7 +6,6 @@ import org.mitrais.Utils.Config
 data class ChatMessage(
     val messages: String,
     val role: String
-
 ) {
     companion object {
         fun constructChatRequest(role: String, messages: String): String {

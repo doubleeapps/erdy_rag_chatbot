@@ -1,17 +1,33 @@
 package org.mitrais
 
+
+import kotlinx.coroutines.runBlocking
 import org.mitrais.Processor.ChatbotProcessor
 import org.mitrais.Repository.ModelRepository
-import org.mitrais.Service.ModelService
-import org.mitrais.UI.CLI
+import org.mitrais.Service.*
+
 
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-fun main() {
-    val repository = ModelRepository()
-    val service = ModelService(repository)
-    val processor = ChatbotProcessor(service)
+fun main() = runBlocking {
 
-    val cli = CLI(processor)
-    cli.start()
+
+    val repository = ModelRepository()
+    val pdfBoxLoader = PdfManagementService()
+    val embedding = EmbeddingService()
+    val langChain = LangChainService()
+    val collection = CollectionService()
+
+    val chatbotService = ChatbotService(
+        repository,
+        pdfBoxLoader,
+        embedding,
+        langChain,
+        collection
+    )
+    val processor = ChatbotProcessor(chatbotService)
+
+    val result = processor.execute()
+    println(result)
+
 }
