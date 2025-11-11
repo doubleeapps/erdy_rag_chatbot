@@ -1,6 +1,6 @@
 plugins {
     kotlin("jvm") version "2.2.0"
-    kotlin("plugin.serialization") version "1.9.23" // <- wajib
+    kotlin("plugin.serialization") version "1.9.23" //
 }
 
 group = "org.mitrais"
